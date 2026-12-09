@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, every pair of complex $n\\times n$ positive semidefinite matrices $A,B$,",
+      "id": "matrix_domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ∀ A B : Matrix (Fin n) (Fin n) ℂ,\n    A.PosSemidef → B.PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every real $p$ with $0\\le p\\le2$",
+      "id": "exponent_interval",
+      "lean_fragment": "∀ p : ℝ, 0 ≤ p → p ≤ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a complex matrix $X$, $X^*$ denotes its conjugate transpose and $|X|=(X^*X)^{1/2}$ is defined using the positive semidefinite square root.",
+      "id": "matrix_absolute_value",
+      "lean_fragment": "LinConjecture42.spectralPow (CFC.sqrt ((A * B)ᴴ * (A * B))) p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Powers of positive semidefinite matrices are defined by applying $x\\mapsto x^p$ to their eigenvalues. At $p=0$ this is the constant function $1$, so $M^0=I$ even when $M$ is singular.",
+      "id": "spectral_power",
+      "lean_fragment": "noncomputable def LinConjecture42.spectralPow {n : ℕ}\n    (M : Matrix (Fin n) (Fin n) ℂ) (p : ℝ) : Matrix (Fin n) (Fin n) ℂ :=\n  cfc (fun x : ℝ => x ^ p) M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\det\\!\\left(A^2+|AB|^p\\right)\\ge\\det\\!\\left(A^2+A^pB^p\\right).\n$$",
+      "id": "determinant_order",
+      "lean_fragment": "      Complex.re (Matrix.det\n        (A ^ 2 + LinConjecture42.spectralPow A p * LinConjecture42.spectralPow B p)) ≤\n      Complex.re (Matrix.det\n        (A ^ 2 + LinConjecture42.spectralPow (CFC.sqrt ((A * B)ᴴ * (A * B))) p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix on the left is positive semidefinite. The matrix on the right can be written as $A^p(A^{2-p}+B^p)$, a product of two positive semidefinite matrices since $0\\le p\\le2$. Its determinant is therefore real and nonnegative by multiplicativity, so the Lean target can compare the real parts of the two determinants.",
+      "id": "real_determinants",
+      "lean_fragment": "      Complex.re (Matrix.det\n        (A ^ 2 + LinConjecture42.spectralPow A p * LinConjecture42.spectralPow B p)) ≤\n      Complex.re (Matrix.det\n        (A ^ 2 + LinConjecture42.spectralPow (CFC.sqrt ((A * B)ᴴ * (A * B))) p))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e0c19adb73c797113ce6457c0353b73b00bc3a1a",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the complex matrices, the closed exponent interval, the spectral powers and the determinant order. A proof establishes the comparison uniformly over that domain. A disproof derives the negation of the same target, for instance from an admissible counterexample.",
+      "credit": "Minghua Lin posed Conjecture 4.2 in arXiv:1604.04141v1, §4, p. 5, equation (4.3), and proved the p = 1 and p = 2 cases in Theorems 1.2 and 4.1. At p = 0 both sides coincide under the stated zeroth-power convention. The journal publication appeared in 2017.",
+      "motivation": "Lin asked whether the determinant comparison he proved at exponents 1 and 2 extends to every real exponent in the closed interval from 0 to 2. The conjecture allows complex positive semidefinite matrices, including singular and noncommuting pairs.",
+      "statement": "For every positive integer $n$, every pair of complex $n\\times n$ positive semidefinite matrices $A,B$, and every real $p$ with $0\\le p\\le2$, Lin conjectured that\n$$\n\\det\\!\\left(A^2+|AB|^p\\right)\\ge\\det\\!\\left(A^2+A^pB^p\\right).\n$$",
+      "title": "Lin’s Conjecture 4.2 on a determinantal inequality for positive semidefinite matrices"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确了复矩阵的定义域、闭区间、谱幂和行列式的次序。证明须覆盖全部量化参数，否证须推出同一目标的否定，例如给出满足这些假设的反例。",
+      "credit": "Minghua Lin 在 arXiv:1604.04141v1 第 4 节第 5 页的式 (4.3) 提出猜想 4.2，并在定理 1.2 和 4.1 分别证明指数为 1 和 2 的情形。按冻结稿的零次谱幂约定，指数为 0 时两端相等。期刊版发表于 2017 年。",
+      "motivation": "Lin 已证明指数为 1 和 2 时的行列式比较，本题问该比较对 0 到 2 闭区间内的每个实指数是否成立。问题涵盖复半正定矩阵，也允许奇异及不交换的矩阵对。",
+      "statement": "Lin 猜想，对每个正整数 $n$、任意一对 $n\\times n$ 复半正定矩阵 $A,B$，以及任意满足 $0\\le p\\le2$ 的实数 $p$，都有\n$$\n\\det\\!\\left(A^2+|AB|^p\\right)\\ge\\det\\!\\left(A^2+A^pB^p\\right).\n$$",
+      "title": "Lin 的半正定矩阵行列式不等式猜想 4.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174955-1C14-LinDeterminantInequality42",
+  "review_scope": {
+    "boundary_cases": "The claim includes dimension one, singular matrices and both endpoints. The zeroth-power function is one even on zero eigenvalues. At p = 2, Lin’s Theorem 4.1 directly supplies the comparison.",
+    "correspondence": {
+      "conclusion": "The two determinant values are real and nonnegative. Lean writes the source right-hand side on the left of ≤ and the source left-hand side on the right.",
+      "correspondence": "CFC.sqrt implements the matrix modulus and cfc applies the real power to the spectrum. The paper-right matrix factors as Aᵖ(A^(2−p) + Bᵖ). Its two factors are positive semidefinite, which justifies using the real part of its determinant.",
+      "definitions": "Use the §1 complex matrix modulus (XᴴX)^(1/2), nonnegative spectral powers, the ordinary matrix square A² and the complex determinant.",
+      "hypotheses": "Lean ranges over n > 0, two complex square matrices of dimension n with separate positive semidefinite assumptions, and real p with 0 ≤ p ≤ 2.",
+      "reviewer": "site-review-r8rkfoN2VL7CU6ioQheJggUsvGa63Ga-ZEelDcdCVyQ",
+      "scope": "The registration is Lin’s Conjecture 4.2 as originally stated, including the author’s two proved exponents and the identity at exponent zero. The other determinant question and Conjecture 4.3 on p. 6 have distinct comparisons.",
+      "source_statement": "Minghua Lin, arXiv:1604.04141v1, §4, p. 5, Conjecture 4.2, equation (4.3), asks for det(A² + |AB|ᵖ) ≥ det(A² + AᵖBᵖ) for every same-size positive semidefinite pair and 0 ≤ p ≤ 2."
+    },
+    "dependencies": "The frozen target imports Mathlib for matrix positivity, matrix and real powers, determinant and functional calculus. Source credit uses arXiv v1 §1 and §4 and Theorems 1.2 and 4.1.",
+    "domains": "The domain is all pairs of n × n complex positive semidefinite matrices for every positive integer n. The exponent is any real number between zero and two inclusive.",
+    "nonvacuity": "In every positive dimension, A = B = I and p = 3/2 satisfy all hypotheses. A = 0 and B = I show that the positive semidefinite premises also admit singular matrices.",
+    "preparer": "site-publication-e0c19adb73c797113ce6457c0353b73b00bc3a1a",
+    "reviewer": "site-review-r8rkfoN2VL7CU6ioQheJggUsvGa63Ga-ZEelDcdCVyQ",
+    "source_sha256": "88b680d2c0ecce5c9d3ed21614b9de4407d0eecf9003491a26bd447e13a6a34c",
+    "target_digest": "b4591a1ee3af53f70a16dfb10edc0c24135ebce4033ed722b0bd63a828f1f198"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Minghua Lin"
+    ],
+    "locator": "arXiv:1604.04141v1, §4, p. 5, Conjecture 4.2, equation (4.3).",
+    "path": "README.md",
+    "prior_credit": "Minghua Lin posed the conjecture and proved the cases p = 1 and p = 2 in Theorems 1.2 and 4.1, respectively. At p = 0 both sides are equal by the zeroth-power convention.",
+    "revision": "e0c19adb73c797113ce6457c0353b73b00bc3a1a",
+    "sha256": "88b680d2c0ecce5c9d3ed21614b9de4407d0eecf9003491a26bd447e13a6a34c"
+  },
+  "source_digest": "88b680d2c0ecce5c9d3ed21614b9de4407d0eecf9003491a26bd447e13a6a34c",
+  "sources": {
+    "README.md": {
+      "sha256": "88b680d2c0ecce5c9d3ed21614b9de4407d0eecf9003491a26bd447e13a6a34c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\nnoncomputable def LinConjecture42.spectralPow {n : ℕ}\n    (M : Matrix (Fin n) (Fin n) ℂ) (p : ℝ) : Matrix (Fin n) (Fin n) ℂ :=\n  cfc (fun x : ℝ => x ^ p) M\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ A B : Matrix (Fin n) (Fin n) ℂ,\n    A.PosSemidef → B.PosSemidef → ∀ p : ℝ, 0 ≤ p → p ≤ 2 →\n      Complex.re (Matrix.det\n        (A ^ 2 + LinConjecture42.spectralPow A p * LinConjecture42.spectralPow B p)) ≤\n      Complex.re (Matrix.det\n        (A ^ 2 + LinConjecture42.spectralPow (CFC.sqrt ((A * B)ᴴ * (A * B))) p))\n",
+    "state": "preparing",
+    "target_digest": "b4591a1ee3af53f70a16dfb10edc0c24135ebce4033ed722b0bd63a828f1f198"
+  },
+  "target_id": "proposition"
+}

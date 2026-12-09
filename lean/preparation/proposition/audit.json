@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binder includes n = 1. The positive dimension convention excludes empty matrices, whose two empty determinants would both be one.",
+      "clause": "matrix_domain",
+      "conclusion": "The determinant comparison remains inside both matrix binders, so a proof covers every such pair for each positive dimension.",
+      "definitions": "The carrier Matrix (Fin n) (Fin n) ℂ gives square complex matrices of exactly the shared dimension in the manuscript.",
+      "dependencies": "Mathlib supplies Fin, complex matrices and Matrix.PosSemidef for the domain of this quantified comparison.",
+      "hypotheses": "A.PosSemidef and B.PosSemidef are separate premises and admit singular matrices and pairs that do not commute.",
+      "nonvacuity": "For each n > 0, the pair A = B = I satisfies both semidefinite premises. A = 0, B = I also satisfies them.",
+      "quantifiers": "Lean first quantifies over every natural n with 0 < n, then over two arbitrary matrices indexed by the same Fin n.",
+      "scope_and_credit": "ArXiv v1, §4, p. 5, Conjecture 4.2 supplies the common square positive semidefinite domain. The complex setting appears in the §1 absolute-value definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 0 both arguments become A squared plus I under the stated convention. Theorems 1.2 and 4.1 cover p = 1 and p = 2.",
+      "clause": "exponent_interval",
+      "conclusion": "The same bound variable p controls the powers of |AB|, A and B in the determinant comparison.",
+      "definitions": "Two ordinary real inequalities, 0 ≤ p and p ≤ 2, encode the source interval 0 ≤ p ≤ 2.",
+      "dependencies": "The clause uses real order and the shared spectral-power definition, while the two cited theorems supply individual exponents.",
+      "hypotheses": "Both bounds are explicit hypotheses in the target, with equality permitted at each end.",
+      "nonvacuity": "For any admissible pair, p = 3/2 is an allowed interior exponent, and both endpoints meet the bounds.",
+      "quantifiers": "The real exponent p is universally quantified after the choice of n, A and B, so the claim includes every real exponent in the interval.",
+      "scope_and_credit": "Lin specifies the closed interval in equation (4.3) on p. 5. The separate questions on p. 6 use all positive exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singular product still has a unique positive semidefinite square root. For the zero product the modulus is zero.",
+      "clause": "matrix_absolute_value",
+      "conclusion": "The resulting modulus of AB is the argument of spectralPow on the paper-left determinant side.",
+      "definitions": "For X = A * B, Lean forms Xᴴ * X and takes its positive semidefinite square root with CFC.sqrt, matching |X|.",
+      "dependencies": "The encoding uses Mathlib conjugate transpose, matrix multiplication and continuous functional calculus for the positive square root.",
+      "hypotheses": "The product Xᴴ * X is positive semidefinite for every complex X, including a non-Hermitian or singular product A * B.",
+      "nonvacuity": "With A = B = I the construction yields I. Admissible pairs with A = 0 also make the Gram matrix well-defined.",
+      "quantifiers": "The modulus definition applies to the product of every admissible pair and is independent of the chosen exponent.",
+      "scope_and_credit": "The absolute value is defined after Theorem 1.1 on arXiv v1 p. 1. Equation (4.3) applies it to AB in that order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real rpow at exponent zero is constantly one on the nonnegative spectrum, including zero. At positive p it maps zero to zero.",
+      "clause": "spectral_power",
+      "conclusion": "All three occurrences have the same real exponent. The base A squared uses the ordinary matrix square.",
+      "definitions": "For a positive semidefinite matrix the continuous functional calculus applies x ↦ x^p to each nonnegative eigenvalue.",
+      "dependencies": "The claim uses Mathlib cfc and the real power operation. Hermitian spectral calculus supplies the pointwise interpretation on the finite spectra.",
+      "hypotheses": "The spectral domains follow from the two semidefinite premises and the semidefinite square root used for |AB|.",
+      "nonvacuity": "The function is defined on the spectra of both I and the singular zero matrix, so the encoding includes these permitted examples.",
+      "quantifiers": "The definition takes a same-size square complex M and real p, and is used on each of A, B and |AB| for all admissible p.",
+      "scope_and_credit": "Lin writes the matrix powers in equation (4.3). The frozen manuscript records the singular zero-power convention for the closed endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison permits equality, including at p = 0, and permits zero determinants from singular inputs.",
+      "clause": "determinant_order",
+      "conclusion": "Lean puts det(A² + AᵖBᵖ) on the left of ≤ and det(A² + |AB|ᵖ) on the right, exactly the order of equation (4.3).",
+      "definitions": "Matrix.det computes the complex determinant. Complex.re extracts its real value once each determinant is known to be real.",
+      "dependencies": "The matrix operations are explicit in Target.lean. The real-part representation preserves both determinant values because they are real.",
+      "hypotheses": "Positive semidefiniteness and 0 ≤ p ≤ 2 suffice for the determinant comparison to be meaningful, including for noncommuting matrices.",
+      "nonvacuity": "At A = B = I and any admissible p, the two determinants are equal. This pair satisfies all matrix hypotheses in every positive dimension.",
+      "quantifiers": "The inequality lies after both matrix premises and both exponent bounds, so it is asserted uniformly over every admissible n, A, B and p.",
+      "scope_and_credit": "Lin posed this order in Conjecture 4.2 and proved the cases p = 1 and p = 2. The comparison on p. 6 uses a |BA| term in the other determinant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factorization holds for singular A, including at p = 0 and p = 2, because zeroth spectral powers of singular matrices are the identity.",
+      "clause": "real_determinants",
+      "conclusion": "A positive semidefinite matrix has real nonnegative determinant. Multiplicativity gives that property for the paper-right product, so taking real parts preserves both values.",
+      "definitions": "The paper-left matrix is a sum of positive semidefinite matrices. The paper-right matrix factors as Aᵖ(A^(2−p) + Bᵖ).",
+      "dependencies": "Spectral calculus for the powers of A, distributivity and determinant multiplicativity justify the representation for singular and noncommuting inputs.",
+      "hypotheses": "Powers of A multiply by the scalar exponent addition identity on its nonnegative spectrum. The interval keeps both exponents p and 2−p nonnegative.",
+      "nonvacuity": "A = 0 and B = I satisfy the assumptions and yield zero determinants for p > 0. At p = 0 the two determinant arguments coincide.",
+      "quantifiers": "The reality argument applies to every admissible A, B and p and hence to both determinants at all quantified dimensions.",
+      "scope_and_credit": "The frozen README provides the factorization for the real-part encoding of Lin’s comparison. It applies to the complete source domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e47b64adbd81df6309295639eb4c420b8d2ab4dcad88c9bd50b2672311f87258",
+  "repository": "lean4human/L4H-20261209-174955-1C14-LinDeterminantInequality42",
+  "reviewer_operation": "site-review-r8rkfoN2VL7CU6ioQheJggUsvGa63Ga-ZEelDcdCVyQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s complex matrix absolute value on p. 1 and the entire quantified equation (4.3) on p. 5 are represented in the frozen target. The audit checks the matrix domain, both positivity premises, the full closed interval, the products and powers in the displayed inequality, the stated endpoint convention and the justification for real-part comparison. Lin’s Theorems 1.2 and 4.1 give the p = 1 and p = 2 cases. The p. 6 questions have separate registrations.",
+  "source_digest": "88b680d2c0ecce5c9d3ed21614b9de4407d0eecf9003491a26bd447e13a6a34c",
+  "target_id": "proposition"
+}
