@@ -24,6 +24,30 @@
           "value": "研究在指数 1 和 2 时已证的行列式比较能否推广到从 0 到 2 的整个实数区间，并涵盖奇异矩阵及不交换的矩阵对。"
         }
       },
+      "review": {
+        "boundary_cases": "The claim includes dimension one, singular matrices and both endpoints. The zeroth-power function is one even on zero eigenvalues. At p = 2, Lin’s Theorem 4.1 directly supplies the comparison.",
+        "correspondence": {
+          "conclusion": "The two determinant values are real and nonnegative. Lean writes the source right-hand side on the left of ≤ and the source left-hand side on the right.",
+          "correspondence": "CFC.sqrt implements the matrix modulus and cfc applies the real power to the spectrum. The paper-right matrix factors as Aᵖ(A^(2−p) + Bᵖ). Its two factors are positive semidefinite, which justifies using the real part of its determinant.",
+          "definitions": "Use the §1 complex matrix modulus (XᴴX)^(1/2), nonnegative spectral powers, the ordinary matrix square A² and the complex determinant.",
+          "hypotheses": "Lean ranges over n > 0, two complex square matrices of dimension n with separate positive semidefinite assumptions, and real p with 0 ≤ p ≤ 2.",
+          "reviewer": "site-review-r8rkfoN2VL7CU6ioQheJggUsvGa63Ga-ZEelDcdCVyQ",
+          "scope": "The registration is Lin’s Conjecture 4.2 as originally stated, including the author’s two proved exponents and the identity at exponent zero. The other determinant question and Conjecture 4.3 on p. 6 have distinct comparisons.",
+          "source_statement": "Minghua Lin, arXiv:1604.04141v1, §4, p. 5, Conjecture 4.2, equation (4.3), asks for det(A² + |AB|ᵖ) ≥ det(A² + AᵖBᵖ) for every same-size positive semidefinite pair and 0 ≤ p ≤ 2."
+        },
+        "dependencies": "The frozen target imports Mathlib for matrix positivity, matrix and real powers, determinant and functional calculus. Source credit uses arXiv v1 §1 and §4 and Theorems 1.2 and 4.1.",
+        "domains": "The domain is all pairs of n × n complex positive semidefinite matrices for every positive integer n. The exponent is any real number between zero and two inclusive.",
+        "evidence": {
+          "audit_sha256": "b8b383656ee9696d7975ac8cf1ccb69bbd62ecef74d9d9b6fe211bb421d454ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e47b64adbd81df6309295639eb4c420b8d2ab4dcad88c9bd50b2672311f87258"
+        },
+        "nonvacuity": "In every positive dimension, A = B = I and p = 3/2 satisfy all hypotheses. A = 0 and B = I show that the positive semidefinite premises also admit singular matrices.",
+        "preparer": "site-publication-e0c19adb73c797113ce6457c0353b73b00bc3a1a",
+        "reviewer": "site-review-r8rkfoN2VL7CU6ioQheJggUsvGa63Ga-ZEelDcdCVyQ",
+        "source_sha256": "88b680d2c0ecce5c9d3ed21614b9de4407d0eecf9003491a26bd447e13a6a34c",
+        "target_digest": "b4591a1ee3af53f70a16dfb10edc0c24135ebce4033ed722b0bd63a828f1f198"
+      },
       "source": {
         "authors": [
           "Minghua Lin"
@@ -34,7 +58,7 @@
         "revision": "e0c19adb73c797113ce6457c0353b73b00bc3a1a",
         "sha256": "88b680d2c0ecce5c9d3ed21614b9de4407d0eecf9003491a26bd447e13a6a34c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b4591a1ee3af53f70a16dfb10edc0c24135ebce4033ed722b0bd63a828f1f198"
     }
   }
