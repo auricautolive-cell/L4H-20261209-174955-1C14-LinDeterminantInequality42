@@ -6,8 +6,6 @@ import Majorization
 open Matrix Module Set
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder NNReal
 
-namespace LinConjecture42
-
 private theorem gram_strict {n : Type*} [Fintype n] [DecidableEq n]
     {T : Matrix n n ℂ} (hT : IsUnit T) :
     IsStrictlyPositive (Tᴴ * T) :=
@@ -199,8 +197,6 @@ private theorem nonneg_compare {n : ℕ} (hn : 0 < n) {A B : Matrix (Fin n) (Fin
   have h := le_of_tendsto_of_tendsto hL₀ hR₀ hevent
   simpa [L, R, St, At, Bt] using h
 
-end LinConjecture42
-
 theorem wishpool_solution : wishpool_target_prop := by
   intro n hn A B hA hB p hp hp'
   rw [LinConjecture42.spectralPow, LinConjecture42.spectralPow, LinConjecture42.spectralPow,
@@ -212,4 +208,4 @@ theorem wishpool_solution : wishpool_target_prop := by
   · subst p
     simp [CFC.rpow_zero _ hA.nonneg, CFC.rpow_zero _ hB.nonneg,
       CFC.rpow_zero (CFC.abs (A * B)) (CFC.abs_nonneg (A * B))]
-  · exact LinConjecture42.nonneg_compare hn hA.nonneg hB.nonneg hp₀ hp'
+  · exact nonneg_compare hn hA.nonneg hB.nonneg hp₀ hp'
